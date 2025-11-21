@@ -1,0 +1,307 @@
+<% layout('/layouts/boilerplate.ejs') -%>
+<body class="antialiased">
+
+  <div class="min-h-screen bg-gray-50 flex flex-col">
+
+
+
+    <!-- Create Trip Form -->
+    <main class="flex-grow flex justify-center items-start py-10">
+      <form
+        action="/create-trip"
+        method="POST"
+        class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-3xl space-y-8"
+      >
+        <!-- From -->
+        <div>
+          <label for="startLocation"
+            class="text-sm font-medium text-gray-600 uppercase tracking-wide"
+            >From</label
+          >
+          <div class="flex items-center space-x-3 mt-2">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+              viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-6 h-6 text-gray-400">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
+            </svg>
+            <input
+              type="text"
+              name="startLocation"
+              id="startLocation"
+              placeholder="Enter your Starting location"
+              required
+              class="w-full text-lg font-medium border-0 border-b-2 border-gray-200 focus:border-teal-500 focus:ring-0 p-0 bg-transparent"
+            />
+          </div>
+        </div>
+
+        <!-- To -->
+        <div>
+          <label for="endLocation"
+            class="text-sm font-medium text-gray-600 uppercase tracking-wide"
+            >To</label
+          >
+          <div class="flex items-center space-x-3 mt-2">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+              viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-6 h-6 text-gray-400">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            <input
+              type="text"
+              name="endLocation"
+              id="endLocation"
+              placeholder="Enter your Destination"
+              required
+              class="w-full text-lg font-medium border-0 border-b-2 border-gray-200 focus:border-teal-500 focus:ring-0 p-0 bg-transparent"
+            />
+          </div>
+        </div>
+
+        <!-- Date & Time -->
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <label for="date" class="text-md font-semibold text-gray-700"
+              >Date</label
+            >
+            <input
+              type="date"
+              name="date"
+              id="date"
+              required
+              class="mt-2 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-400"
+            />
+          </div>
+          <div>
+            <label for="time" class="text-md font-semibold text-gray-700"
+              >Time</label
+            >
+            <input
+              type="time"
+              name="time"
+              id="time"
+              required
+              class="mt-2 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-400"
+            />
+          </div>
+        </div>
+
+        <!-- Price -->
+        <div>
+          <label for="pricePerSeat"
+            class="text-md font-semibold text-gray-700"
+            >Price per Seat ($)</label
+          >
+          <input
+            type="number"
+            name="pricePerSeat"
+            id="pricePerSeat"
+            min="0"
+            step="0.01"
+            required
+            placeholder="Enter amount"
+            class="mt-2 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-400"
+          />
+        </div>
+
+        <!-- Passengers -->
+        <div>
+          <label class="text-md font-semibold text-gray-700"
+            >No. of Passengers</label
+          >
+          <div
+            class="flex items-center justify-between mt-2 p-3 border border-gray-300 rounded-xl"
+          >
+            <button
+              type="button"
+              id="decrement"
+              class="text-2xl font-bold text-gray-500 hover:text-teal-600 disabled:opacity-50"
+              disabled
+            >
+              &mdash;
+            </button>
+            <input
+              type="number"
+              name="availableSeats"
+              id="availableSeats"
+              value="1"
+              min="1"
+              max="10"
+              class="text-lg font-bold text-center border-0 focus:ring-0 w-16 bg-transparent"
+              readonly
+            />
+            <button
+              type="button"
+              id="increment"
+              class="text-2xl font-bold text-gray-500 hover:text-teal-600"
+            >
+              &#xff0b;
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode of Transport -->
+        <div>
+          <label class="text-md font-semibold text-gray-700"
+            >Mode of Transportation</label
+          >
+          <div class="grid grid-cols-4 gap-3 mt-3">
+            <input
+              type="radio"
+              name="modeOfTransportation"
+              id="mode-undecided"
+              value="Undecided"
+              class="hidden"
+              checked
+            />
+            <label
+              for="mode-undecided"
+             class="text-center p-3 border border-gray-300 rounded-xl cursor-pointer font-medium transition-transform duration-200 hover:scale-105"
+              >Undecided</label
+            >
+
+            <input
+              type="radio"
+              name="modeOfTransportation"
+              id="mode-auto"
+              value="Auto"
+              class="hidden"
+            />
+            <label
+              for="mode-auto"
+               class="text-center p-3 border border-gray-300 rounded-xl cursor-pointer font-medium transition-transform duration-200 hover:scale-105"
+              >Auto</label
+            >
+
+            <input
+              type="radio"
+              name="modeOfTransportation"
+              id="mode-cab"
+              value="Cab"
+              class="hidden"
+            />
+            <label
+              for="mode-cab"
+               class="text-center p-3 border border-gray-300 rounded-xl cursor-pointer font-medium transition-transform duration-200 hover:scale-105"
+              >Cab</label
+            >
+          </div>
+        </div>
+
+        <!-- Preference -->
+        <div>
+          <label class="text-md font-semibold text-gray-700"
+            >Preference</label
+          >
+          <div class="grid grid-cols-3 gap-3 mt-3">
+            <input
+              type="radio"
+              name="preference"
+              id="pref-male"
+              value="Male"
+              class="hidden"
+              checked
+            />
+            <label
+              for="pref-male"
+              class="text-center p-3 border border-gray-300 rounded-xl cursor-pointer font-medium transition-transform duration-200 hover:scale-105"
+              >Male</label
+            >
+
+            <input
+              type="radio"
+              name="preference"
+              id="pref-female"
+              value="Female"
+              class="hidden"
+            />
+            <label
+              for="pref-female"
+              class="text-center p-3 border border-gray-300 rounded-xl cursor-pointer font-medium transition-transform duration-200 hover:scale-105"
+              >Female</label
+            >
+
+            <input
+              type="radio"
+              name="preference"
+              id="pref-anyone"
+              value="Anyone"
+              class="hidden"
+            />
+            <label
+              for="pref-anyone"
+               class="text-center p-3 border border-gray-300 rounded-xl cursor-pointer font-medium transition-transform duration-200 hover:scale-105"
+              >Anyone</label
+            >
+          </div>
+        </div>
+
+        <!-- Is Vehicle Booked -->
+        <div>
+          <label class="text-md font-semibold text-gray-700"
+            >Is Vehicle Booked?</label
+          >
+          <div class="grid grid-cols-2 gap-4 mt-3">
+            <input
+              type="radio"
+              name="isVehicleBooked"
+              id="booked-yes"
+              value="true"
+              class="hidden"
+            />
+            <label
+              for="booked-yes"
+               class="text-center p-3 border border-gray-300 rounded-xl cursor-pointer font-medium transition-transform duration-200 hover:scale-105"
+              >Yes</label
+            >
+
+            <input
+              type="radio"
+              name="isVehicleBooked"
+              id="booked-no"
+              value="false"
+              class="hidden"
+              checked
+            />
+            <label
+              for="booked-no"
+               class="text-center p-3 border border-gray-300 rounded-xl cursor-pointer font-medium transition-transform duration-200 hover:scale-105"
+              >No</label
+            >
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div>
+          <label for="additionalNote"
+            class="text-md font-semibold text-gray-700"
+            >Additional Note</label
+          >
+          <textarea
+            name="additionalNote"
+            id="additionalNote"
+            rows="3"
+            class="mt-3 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-400"
+            placeholder="Connect with fellow travelers, share the ride and save..."
+          ></textarea>
+        </div>
+
+        <!-- Submit -->
+        <div class="pt-6">
+          <button
+            type="submit"
+            class="w-full bg-green-700 text-white font-bold py-4 px-6 rounded-xl hover:bg-green-800 transition duration-300 text-lg"
+          >
+            Create Trip
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+
+  

@@ -1,0 +1,24 @@
+ body { 
+    font-family: 'Inter', sans-serif;
+     background-color: #f9fafb; 
+    };
+  /* Base radio input styling */
+input[type="radio"] + label {
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+/* Hover effect */
+input[type="radio"] + label:hover {
+  border-color: #0d9488;
+  background-color: #ccfbf1; /* light teal background */
+  color: #115e59; /* darker teal text */
+}
+
+/* Active (clicked/selected) state */
+input[type="radio"]:checked + label {
+  background-color: #0d9488; /* teal */
+  color: white;
+  border-color: #0d9488;
+  transform: scale(1.02);
+}

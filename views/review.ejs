@@ -1,0 +1,122 @@
+<% layout('/layouts/boilerplate.ejs') -%>
+
+<section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  
+
+  <form action="/reviews" method="POST" class="bg-white shadow-lg rounded-2xl p-6 sm:p-8 space-y-6">
+
+    <!-- Status defaults to published -->
+    <input type="hidden" name="status" value="published">
+
+    <!-- Rating -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-2">Rating <span class="text-red-500">*</span></label>
+      <input type="hidden" id="rating" name="rating" required value="">
+      <div id="starGroup" class="flex items-center gap-2">
+        <% for (let i = 1; i <= 5; i++) { %>
+          <button
+            type="button"
+            class="star-btn p-2 rounded-lg border border-gray-200 hover:border-yellow-400 transition"
+            aria-label="Rate <%= i %> star<%= i>1 ? 's' : '' %>"
+            data-value="<%= i %>"
+          >
+            <svg class="h-7 w-7 star-icon text-gray-300" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.971a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.38 2.454a1 1 0 00-.364 1.118l1.287 3.971c.3.921-.755 1.688-1.54 1.118l-3.38-2.454a1 1 0 00-1.175 0l-3.38 2.454c-.784.57-1.838-.197-1.54-1.118l1.287-3.971a1 1 0 00-.364-1.118L2.04 9.398c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.971z"/>
+            </svg>
+          </button>
+        <% } %>
+      </div>
+      <p class="text-sm text-gray-500 mt-2">Click a star to set your rating (1–5).</p>
+    </div>
+
+    <!-- Comment -->
+    <div>
+      <label for="comment" class="block text-sm font-medium text-gray-700 mb-2">Your review <span class="text-red-500">*</span></label>
+      <textarea
+        id="comment"
+        name="comment"
+        rows="4"
+        maxlength="1000"
+        required
+        class="block w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal-400"
+        placeholder="Share your experience…"
+      > </textarea>
+      <p class="text-xs text-gray-400 mt-1">Max 1000 characters.</p>
+    </div>
+
+    <!-- Optional denormalized fields -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label for="authorName" class="block text-sm font-medium text-gray-700 mb-1">Display name (optional)</label>
+        <input
+          type="text"
+          id="authorName"
+          name="authorName"
+          maxlength="60"
+          value=""
+          placeholder="e.g., Alex R."
+          class="block w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal-400"
+        />
+      </div>
+      <div>
+        <label for="authorRole" class="block text-sm font-medium text-gray-700 mb-1">Role (optional)</label>
+        <input
+          type="text"
+          id="authorRole"
+          name="authorRole"
+          maxlength="60"
+          value=""
+          placeholder="e.g., Student / Daily Commuter"
+          class="block w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal-400"
+        />
+      </div>
+      <div class="sm:col-span-2">
+        <label for="avatarUrl" class="block text-sm font-medium text-gray-700 mb-1">Avatar URL (optional)</label>
+        <input
+          type="url"
+          id="avatarUrl"
+          name="avatarUrl"
+          value=""
+          placeholder="https://example.com/avatar.jpg"
+          class="block w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal-400"
+        />
+      </div>
+    </div>
+
+
+    <!-- Submit -->
+    <div class="pt-2">
+      <button type="submit" class="w-full sm:w-auto bg-teal-600 hover:bg-teal-700 text-white font-semibold px-6 py-3 rounded-xl transition">
+        Submit Review
+      </button>
+    </div>
+  </form>
+</section>
+
+<!-- Stars logic -->
+<script>
+  (function () {
+    const group = document.getElementById('starGroup');
+    if (!group) return;
+    const hidden = document.getElementById('rating');
+    const buttons = Array.from(group.querySelectorAll('.star-btn'));
+
+    function paint(n) {
+      buttons.forEach(btn => {
+        const icon = btn.querySelector('.star-icon');
+        const v = Number(btn.dataset.value);
+        icon.classList.toggle('text-yellow-400', v <= n);
+        icon.classList.toggle('text-gray-300', v > n);
+      });
+    }
+    if (hidden.value) paint(Number(hidden.value));
+    buttons.forEach(btn => {
+      btn.addEventListener('mouseenter', () => paint(Number(btn.dataset.value)));
+      btn.addEventListener('mouseleave', () => paint(Number(hidden.value || 0)));
+      btn.addEventListener('click', () => {
+        hidden.value = btn.dataset.value;
+        paint(Number(hidden.value));
+      });
+    });
+  })();
+</script>
